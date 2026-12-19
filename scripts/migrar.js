@@ -150,9 +150,10 @@ function truncate(value, max) {
 
 function stripAiArtifacts(text) {
   return String(text || "")
+    .normalize("NFC")
     .replace(/\s*\((?:m[aá]x(?:imo)?\.?\s*)?\d+\s*caracteres\)\.?\s*/gi, " ")
     .replace(/\*\*/g, "")
-    .replace(/\bGokú\b/g, "Goku")
+    .replace(/\bGokú\b/gi, "Goku")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
@@ -167,11 +168,12 @@ function humanizeDescription(value, titulo, category, numero, slug) {
   if (isAiRefusal) text = "";
 
   if (text) {
-    // Remove leading clickbait exclamation lead-ins (e.g. "¡Atención!", "¡El momento que todos esperaban!")
+    // Remove leading clickbait exclamation or question lead-ins
     text = text.replace(/^¡[^!]{2,80}!\s*/u, "");
+    text = text.replace(/^¿[^?]{2,60}\?\s*/u, "");
     // Remove remaining inline filler exclamation sentences common in bulk AI templates
     text = text.replace(/¡(?:Prepárate|No te pierdas|Atención|Cuidado|Alerta|Impacto|Sorpresa|Emoción|Increíble|Impactante|Llega la hora|Es la hora|Llegó el momento|Testigo de|Revive|Descubre)[^!.]*!\s*/giu, " ");
-    // Remove other exclamation marks cleanly by converting inner ¡...! to neutral sentences
+    // Convert inner exclamations cleanly to neutral sentences
     text = text.replace(/¡/g, "").replace(/!/g, ".");
     // Remove generic closing hype sentences
     text = text.replace(/\s*(?:La acción y los enredos comienzan|Una victoria inolvidable|La batalla por la supervivencia (?:está al límite|es inminente)|Solo el tiempo lo dirá|No te lo puedes perder)\.?/giu, "");
@@ -180,28 +182,17 @@ function humanizeDescription(value, titulo, category, numero, slug) {
     text = text.replace(/\.{2,}/g, ".").replace(/\s+\./g, ".").replace(/\s{2,}/g, " ").trim();
     if (text && !/[.]$/.test(text)) text = `${text}.`;
     if (text) text = text.charAt(0).toUpperCase() + text.slice(1);
-    // Avoid any stray question mark at the end
     if (/\?$/.test(text)) text = text.replace(/\s*¿[^?]*\?$/, "").trim();
     if (text && !/[.]$/.test(text)) text = `${text}.`;
   }
 
   const saga = category?.categoria || "Dragon Ball";
-  const audio = category?.categoriaSlug === "dragon-ball-super-sub"
-    ? "en japonés con subtítulos en español"
-    : "en español latino";
   const num = numero && numero !== 9999 ? numero : null;
 
   if (!text || text.length < 25) {
     return num
-      ? `Ficha del episodio ${num} de ${saga} disponible ${audio}. Consulta las opciones de reproducción y su ubicación dentro de la saga.`
-      : `${titulo}. Ficha de ${saga} disponible ${audio} con las opciones de reproducción del catálogo.`;
-  }
-
-  if (text.length < 115) {
-    const extra = num
-      ? ` Corresponde al episodio ${num} de ${saga}, catalogado ${audio}.`
-      : ` Parte del catálogo de ${saga}, catalogado ${audio}.`;
-    text = `${text}${extra}`;
+      ? `Episodio ${num} de ${saga}.`
+      : `${titulo}.`;
   }
 
   return truncate(text, 500);

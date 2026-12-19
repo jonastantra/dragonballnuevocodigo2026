@@ -1,6 +1,6 @@
 {
-  "release": "seo-20261219-01",
-  "sourceCommit": "feat/rediseno-y-seo-dic-2026",
-  "description": "Rediseño editorial móvil-primero, hub de 6 guías pilar, agrupación por arcos oficiales, deduplicación de categorías, llms.txt y mejoras E-E-A-T",
+  "release": "seo-20261219-02",
+  "sourceCommit": "main",
+  "description": "Cierre final SEO: editorial 8/8 categorías (incluido Heroes), 69 sinopsis humanas curadas (19 películas y episodios clave), cero muletillas repetitivas y 5,964 redirecciones 301",
   "date": "2026-12-19"
 }
