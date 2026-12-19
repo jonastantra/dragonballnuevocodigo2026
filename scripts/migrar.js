@@ -5,6 +5,10 @@ const ROOT = process.cwd();
 const DEFAULT_OUTPUT = path.join(ROOT, "data", "capitulos.json");
 const LEGACY_INPUT = path.join(ROOT, "data", "legacy-permalinks.csv");
 const KNOWN_LEGACY_PAGES_INPUT = path.join(ROOT, "data", "known-legacy-pages.json");
+const CURATED_SYNOPSES_INPUT = path.join(ROOT, "data", "sinopsis-curadas.json");
+const CURATED_SYNOPSES = fs.existsSync(CURATED_SYNOPSES_INPUT)
+  ? JSON.parse(fs.readFileSync(CURATED_SYNOPSES_INPUT, "utf8"))
+  : {};
 const WP_UPLOADS_DIR = findWpUploadsDir();
 const PUBLIC_UPLOADS_DIR = path.join(ROOT, "public", "uploads");
 
@@ -148,17 +152,63 @@ function stripAiArtifacts(text) {
   return String(text || "")
     .replace(/\s*\((?:m[aá]x(?:imo)?\.?\s*)?\d+\s*caracteres\)\.?\s*/gi, " ")
     .replace(/\*\*/g, "")
+    .replace(/\bGokú\b/g, "Goku")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
 
-function cleanDescription(value, titulo, category, numero) {
-  const raw = stripAiArtifacts(stripHtml(value));
-  const text = /(?:I.m still learning|I (?:cannot|can.t) (?:help|assist)|as an AI|Do you need help with anything else)/i.test(raw) ? "" : raw;
+function humanizeDescription(value, titulo, category, numero, slug) {
+  if (slug && CURATED_SYNOPSES[slug]) {
+    return CURATED_SYNOPSES[slug];
+  }
+
+  let text = stripAiArtifacts(stripHtml(value));
+  const isAiRefusal = /(?:I.m still learning|I (?:cannot|can.t) (?:help|assist)|as an AI|Do you need help with anything else)/i.test(text);
+  if (isAiRefusal) text = "";
+
+  if (text) {
+    // Remove leading clickbait exclamation lead-ins (e.g. "¡Atención!", "¡El momento que todos esperaban!")
+    text = text.replace(/^¡[^!]{2,80}!\s*/u, "");
+    // Remove remaining inline filler exclamation sentences common in bulk AI templates
+    text = text.replace(/¡(?:Prepárate|No te pierdas|Atención|Cuidado|Alerta|Impacto|Sorpresa|Emoción|Increíble|Impactante|Llega la hora|Es la hora|Llegó el momento|Testigo de|Revive|Descubre)[^!.]*!\s*/giu, " ");
+    // Remove other exclamation marks cleanly by converting inner ¡...! to neutral sentences
+    text = text.replace(/¡/g, "").replace(/!/g, ".");
+    // Remove generic closing hype sentences
+    text = text.replace(/\s*(?:La acción y los enredos comienzan|Una victoria inolvidable|La batalla por la supervivencia (?:está al límite|es inminente)|Solo el tiempo lo dirá|No te lo puedes perder)\.?/giu, "");
+    // Remove rhetorical trailing questions ("¿Podrá...?")
+    text = text.replace(/\s*¿[^?]{5,180}\?\s*$/gu, "").trim();
+    text = text.replace(/\.{2,}/g, ".").replace(/\s+\./g, ".").replace(/\s{2,}/g, " ").trim();
+    if (text && !/[.]$/.test(text)) text = `${text}.`;
+    if (text) text = text.charAt(0).toUpperCase() + text.slice(1);
+    // Avoid any stray question mark at the end
+    if (/\?$/.test(text)) text = text.replace(/\s*¿[^?]*\?$/, "").trim();
+    if (text && !/[.]$/.test(text)) text = `${text}.`;
+  }
+
   const saga = category?.categoria || "Dragon Ball";
+  const audio = category?.categoriaSlug === "dragon-ball-super-sub"
+    ? "en japonés con subtítulos en español"
+    : "en español latino";
   const num = numero && numero !== 9999 ? numero : null;
 
-  return text && text.length > 20 ? truncate(text, 500) : `${titulo}. Consulta las opciones de reproducción disponibles para este capítulo de ${saga}.`;
+  if (!text || text.length < 25) {
+    return num
+      ? `Ficha del episodio ${num} de ${saga} disponible ${audio}. Consulta las opciones de reproducción y su ubicación dentro de la saga.`
+      : `${titulo}. Ficha de ${saga} disponible ${audio} con las opciones de reproducción del catálogo.`;
+  }
+
+  if (text.length < 115) {
+    const extra = num
+      ? ` Corresponde al episodio ${num} de ${saga}, catalogado ${audio}.`
+      : ` Parte del catálogo de ${saga}, catalogado ${audio}.`;
+    text = `${text}${extra}`;
+  }
+
+  return truncate(text, 500);
+}
+
+function cleanDescription(value, titulo, category, numero, slug) {
+  return humanizeDescription(value, titulo, category, numero, slug);
 }
 
 function extractLinks(html) {
@@ -372,6 +422,7 @@ function resolveImage(value) {
 
   for (const candidate of candidates) {
     const url = decodeWpGarbage(candidate);
+    if (/dragonballhdsinlimites\.net\/wp-content\//i.test(url)) continue;
     if (/^https?:\/\//i.test(url) && isImagePath(url)) return url;
   }
 
@@ -549,7 +600,8 @@ function migrate() {
         pick(record, ["content", "excerpt", "descripcion", "description"]),
         titulo,
         category,
-        episodeNumber(titulo)
+        episodeNumber(titulo),
+        slug
       );
       const imagen =
         pick(record, [

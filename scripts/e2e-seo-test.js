@@ -884,6 +884,49 @@ function runTier4() {
       `Episode sample pages must contain ZERO broken internal links (Found broken: ${brokenEpisodeLinks})`,
       { expected: 0, actual: brokenEpisodeLinks }
     );
+
+    // 4.6 Editorial Hub, llms.txt, E-E-A-T indexability & AI-leak-free descriptions
+    const llmsTxt = readFile("out/llms.txt");
+    assert(llmsTxt !== null && llmsTxt.trim().length > 100, "out/llms.txt must exist and contain content", { file: "out/llms.txt" });
+
+    const sitemapXml = readFile("out/sitemap.xml") || "";
+    assert(
+      sitemapXml.includes(`<loc>${CANONICAL_DOMAIN}/</loc>`),
+      "out/sitemap.xml must include homepage URL with trailing slash",
+      { expected: `<loc>${CANONICAL_DOMAIN}/</loc>` }
+    );
+
+    const blogIndexHtml = readFile("out/blog/index.html");
+    assert(
+      blogIndexHtml !== null && !/<meta name="robots" content="[^"]*noindex/i.test(blogIndexHtml),
+      "out/blog/index.html must exist and be indexable (no noindex)"
+    );
+    assert(sitemapXml.includes(`<loc>${CANONICAL_DOMAIN}/blog/</loc>`), "out/sitemap.xml must include /blog/");
+
+    const blogOutEntries = fs.existsSync(blogOutDir)
+      ? fs.readdirSync(blogOutDir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(blogOutDir, e.name, "index.html")))
+      : [];
+    assert(blogOutEntries.length >= 6, `Must generate at least 6 editorial guide pages in out/blog/ (Found: ${blogOutEntries.length})`);
+    for (const entry of blogOutEntries) {
+      const html = readFile(`out/blog/${entry.name}/index.html`) || "";
+      assert(!/<meta name="robots" content="[^"]*noindex/i.test(html), `Guide /blog/${entry.name}/ must be indexable`);
+      assert(sitemapXml.includes(`<loc>${CANONICAL_DOMAIN}/blog/${entry.name}/</loc>`), `Guide /blog/${entry.name}/ must be in sitemap.xml`);
+    }
+
+    const aboutHtml = readFile("out/sobre-nosotros/index.html");
+    assert(
+      aboutHtml !== null && !/<meta name="robots" content="[^"]*noindex/i.test(aboutHtml),
+      "out/sobre-nosotros/index.html must exist and be indexable (no noindex)"
+    );
+
+    const leakPattern = /\((?:m[aá]x(?:imo)?\.?\s*)?\d+\s*caracteres\)|\*\*|^¡|\?$|¡Atención|¡Prepárate|¡El momento|¡Es la hora|¡Impacto|¡Cuidado/i;
+    const playableCaps = capitulos.filter((c) => c.players && c.players.length > 0);
+    const badDescs = playableCaps.filter((c) => leakPattern.test((c.descripcion || "").trim()));
+    assert(
+      badDescs.length === 0,
+      `Playable episodes must have ZERO AI prompt leaks or robotic cliché descriptions (Found: ${badDescs.length})`,
+      { expected: 0, actual: badDescs.length, sample: badDescs.slice(0, 5).map((c) => [c.slug, c.descripcion]) }
+    );
   }
 }
 
