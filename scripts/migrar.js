@@ -144,8 +144,16 @@ function truncate(value, max) {
   return cut.replace(/[,.;:\s]+$/, "") + "...";
 }
 
+function stripAiArtifacts(text) {
+  return String(text || "")
+    .replace(/\s*\((?:m[aá]x(?:imo)?\.?\s*)?\d+\s*caracteres\)\.?\s*/gi, " ")
+    .replace(/\*\*/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function cleanDescription(value, titulo, category, numero) {
-  const raw = stripHtml(value);
+  const raw = stripAiArtifacts(stripHtml(value));
   const text = /(?:I.m still learning|I (?:cannot|can.t) (?:help|assist)|as an AI|Do you need help with anything else)/i.test(raw) ? "" : raw;
   const saga = category?.categoria || "Dragon Ball";
   const num = numero && numero !== 9999 ? numero : null;
