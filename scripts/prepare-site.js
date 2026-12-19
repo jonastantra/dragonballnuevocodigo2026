@@ -15,6 +15,13 @@ for (const chapter of chapters) for (const raw of chapter.aliases || []) {
   if (aliases.has(source) && aliases.get(source) !== chapter.url) { conflicts++; continue; }
   aliases.set(source, chapter.url);
 }
+if (fs.existsSync('data/gsc-404-redirects.json')) {
+  const gscRedirects = JSON.parse(fs.readFileSync('data/gsc-404-redirects.json', 'utf8'));
+  for (const [rawSrc, dest] of Object.entries(gscRedirects)) {
+    const source = normalize(rawSrc);
+    if (!aliases.has(source)) aliases.set(source, dest);
+  }
+}
 const groups = new Map();
 for (const [source, destination] of aliases) {
   if (!groups.has(destination)) groups.set(destination, []);
