@@ -822,6 +822,14 @@ function runTier4() {
     for (const cat of CANONICAL_CATEGORIES) knownRouteSet.add(cat);
     for (const legal of VALID_LEGAL_PAGES) knownRouteSet.add(legal);
     for (const cap of capitulos) knownRouteSet.add(`/capitulo/${cap.slug}/`);
+    const blogOutDir = path.join(OUT_DIR, "blog");
+    if (fs.existsSync(blogOutDir)) {
+      for (const entry of fs.readdirSync(blogOutDir, { withFileTypes: true })) {
+        if (entry.isDirectory() && fs.existsSync(path.join(blogOutDir, entry.name, "index.html"))) {
+          knownRouteSet.add(`/blog/${entry.name}/`);
+        }
+      }
+    }
 
     // Extract all internal links from Homepage
     const homeHtml = readFile("out/index.html");

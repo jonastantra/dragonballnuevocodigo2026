@@ -2,38 +2,43 @@ import { legalPages, menuItems } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-db-black px-4 py-10 text-sm text-zinc-400 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_0.8fr]">
+    <footer className="border-t border-white/10 bg-[#080a0f] px-4 py-12 text-sm text-zinc-400 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="text-lg font-black text-white">
-            <span className="text-db-orange">Dragon Ball</span> HD Sin Limites
+          <p className="text-lg font-extrabold tracking-tight text-white">
+            <span className="text-db-orange">Dragon Ball</span> HD Sin Límites
           </p>
-          <p className="mt-3 max-w-2xl leading-7">
-            Tu sitio para ver episodios de Dragon Ball, Dragon Ball Z, GT, Kai,
-            Super y peliculas. Dragon Ball es propiedad de Toei Animation, Fuji
-            TV y Akira Toriyama.
+          <p className="mt-3 max-w-xl leading-7 text-zinc-400">
+            Catálogo organizado por arcos y guías editoriales en español de Dragon Ball, Z, Kai,
+            GT, Super, Heroes y películas. Dragon Ball pertenece a Akira Toriyama, Bird Studio,
+            Shueisha, Toei Animation y Fuji TV.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 md:text-right">
+
+        <div className="grid gap-8 sm:grid-cols-2">
           <div>
-            <h2 className="mb-3 font-black uppercase text-white">Enlaces</h2>
-            <div className="flex flex-wrap gap-3 md:justify-end">
+            <h2 className="mb-3 text-sm font-bold text-white">Sagas y guías</h2>
+            <ul className="space-y-2">
               {menuItems.map((item) => (
-                <a key={item.href} href={item.href} className="font-bold hover:text-db-orange">
-                  {item.label}
-                </a>
+                <li key={item.href}>
+                  <a href={item.href} className="hover:text-db-orange">
+                    {item.label}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
           <div>
-            <h2 className="mb-3 font-black uppercase text-white">Legal</h2>
-            <div className="flex flex-wrap gap-3 md:justify-end">
+            <h2 className="mb-3 text-sm font-bold text-white">Proyecto y legal</h2>
+            <ul className="space-y-2">
               {legalPages.map((page) => (
-                <a key={page.path} href={page.path} className="font-bold hover:text-db-orange">
-                  {page.title}
-                </a>
+                <li key={page.path}>
+                  <a href={page.path} className="hover:text-db-orange">
+                    {page.title}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 {
-  "release": "seo-20261027-02",
-  "sourceCommit": "ccc46d6",
-  "description": "Recuperación técnica, tema móvil y colapso de espacios publicitarios vacíos",
-  "date": "2026-10-27"
+  "release": "seo-20261219-01",
+  "sourceCommit": "feat/rediseno-y-seo-dic-2026",
+  "description": "Rediseño editorial móvil-primero, hub de 6 guías pilar, agrupación por arcos oficiales, deduplicación de categorías, llms.txt y mejoras E-E-A-T",
+  "date": "2026-12-19"
 }

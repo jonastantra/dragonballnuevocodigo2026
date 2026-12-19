@@ -419,7 +419,17 @@ function inferCategory(titulo, legacyCategory = "") {
   if (/dragon ball kai|\bdb kai\b/.test(source)) {
     return { categoria: "Dragon Ball Kai", categoriaSlug: "dragon-ball-kai", saga: "kai" };
   }
-  if (/pelicula|pelicula|películas|peliculas|especial/.test(source)) {
+  const isExplicitMovieOrSpecial =
+    /\bpel[ií]culas?\b|\bova\b|\btv\s+especial\b/i.test(source) ||
+    (/\bespecial\b/i.test(source) && /\b(bomberos|seguridad vial|bardock|gohan y trunks|padre de goku|2008)\b/i.test(source));
+  const isRegularNumberedEpisode =
+    !/\bpel[ií]cula\b/i.test(titulo) &&
+    (/\bcap[ií]tulo\s*\d+\b/i.test(titulo) ||
+      /\bdragon ball\s+z\s+\d+\b/i.test(titulo) ||
+      /\bdragon ball\s+gt\s+\d+\b/i.test(titulo) ||
+      /\bdragon ball\s+kai\s+\d+\b/i.test(titulo));
+
+  if (isExplicitMovieOrSpecial && !isRegularNumberedEpisode) {
     return {
       categoria: "Dragon Ball Peliculas",
       categoriaSlug: "dragon-ball-todas-las-peliculas",
@@ -449,7 +459,7 @@ function episodeNumber(titulo) {
 }
 
 function sortCapitulos(items) {
-  const sagaOrder = { db: 1, z: 2, gt: 3, kai: 4, super: 5, peliculas: 6 };
+  const sagaOrder = { db: 1, z: 2, gt: 3, kai: 4, super: 5, peliculas: 6, heroes: 7 };
   return [...items].sort((a, b) => {
     const sagaDiff = (sagaOrder[a.saga] || 99) - (sagaOrder[b.saga] || 99);
     if (sagaDiff) return sagaDiff;

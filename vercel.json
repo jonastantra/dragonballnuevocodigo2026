@@ -82,6 +82,11 @@
       "statusCode": 301
     },
     {
+      "source": "/:legacy(dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo|dragon-ball/dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo|dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo/feed|archivos/4287|archivos/4287/feed)/",
+      "destination": "/capitulo/dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo/",
+      "statusCode": 301
+    },
+    {
       "source": "/:legacy(dragon-ball-capitulo-10-las-esferas-del-dragon-han-sido-robadas|dragon-ball-capitulo-10-las-esferas-del-dragc028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7c2c028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7a2n-han-sido-robadas|dragon-ball/dragon-ball-capitulo-10-las-esferas-del-drag¢n-han-sido-robadas|dragon-ball/dragon-ball-capitulo-10-las-esferas-del-dragon-han-sido-robadas|dragon-ball-capitulo-10-las-esferas-del-dragon-han-sido-robadas/feed|archivos/4290|archivos/4290/feed|dragon-ball-capitulo-10-las-esferas-del-drag\\{c028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7\\}c2\\{c028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7\\}a2n-han-sido-robadas|dragon-ball-capitulo-10-las-esferas-del-dragc028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7c2c028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7a2n-han-sido-robadas/feed|dragon-ball/dragon-ball-capitulo-10-las-esferas-del-dragc028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7c2c028543aafc3976f67633fd5fc91d12d729f54bec8d9e21796445b4c431ff5c7a2n-han-sido-robadas)/",
       "destination": "/capitulo/dragon-ball-capitulo-10-las-esferas-del-dragon-han-sido-robadas/",
       "statusCode": 301
@@ -1367,6 +1372,11 @@
       "statusCode": 301
     },
     {
+      "source": "/:legacy(58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu|dragon-ball-z/58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu|58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu/feed|archivos/474|archivos/474/feed|2013/11/58-el-secreto-de-freezer-las-terribles\\.html)/",
+      "destination": "/capitulo/58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu/",
+      "statusCode": 301
+    },
+    {
       "source": "/:legacy(59-ten-cuidado-bulma-la-esfera-de-4-estrellas-podria-caer-en-manos-de-freezer|dragon-ball-z/59-ten-cuidado-bulma-la-esfera-de-4-estrellas-podria-caer-en-manos-de-freezer|59-ten-cuidado-bulma-la-esfera-de-4-estrellas-podria-caer-en-manos-de-freezer/feed|archivos/473|archivos/473/feed|2013/11/59-ten-cuidado-bulma-la-esfera-de-4\\.html)/",
       "destination": "/capitulo/59-ten-cuidado-bulma-la-esfera-de-4-estrellas-podria-caer-en-manos-de-freezer/",
       "statusCode": 301
@@ -1374,6 +1384,16 @@
     {
       "source": "/:legacy(60-la-increbrantable-voluntad-de-goku|dragon-ball-z/60-la-increbrantable-voluntad-de-goku|60-la-increbrantable-voluntad-de-goku/feed|archivos/475|archivos/475/feed|2013/11/60-la-increbrantable-voluntad-de-goku\\.html)/",
       "destination": "/capitulo/60-la-increbrantable-voluntad-de-goku/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:legacy(61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu|dragon-ball-z/61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu|61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu/feed|archivos/470|archivos/470/feed|2013/11/61-la-batalla-se-acerca-han-llegado-las\\.html)/",
+      "destination": "/capitulo/61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:legacy(62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu|dragon-ball-z/62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu|62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu/feed|archivos/472|archivos/472/feed|2013/11/62-la-batalla-se-acerca-han-llegado-las\\.html)/",
+      "destination": "/capitulo/62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu/",
       "statusCode": 301
     },
     {
@@ -1674,6 +1694,11 @@
     {
       "source": "/:legacy(122-la-identidad-del-joven-misterioso|dragon-ball-z/122-la-identidad-del-joven-misterioso|122-la-identidad-del-joven-misterioso/feed|archivos/410|archivos/410/feed|2013/11/122-la-identidad-del-joven-misterioso\\.html)/",
       "destination": "/capitulo/122-la-identidad-del-joven-misterioso/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:legacy(123-la-tecnica-especial-de-goku|dragon-ball-z/123-la-tecnica-especial-de-goku|123-la-tecnica-especial-de-goku/feed|archivos/413|archivos/413/feed|2013/11/123-la-tecnica-especial-de-goku\\.html)/",
+      "destination": "/capitulo/123-la-tecnica-especial-de-goku/",
       "statusCode": 301
     },
     {
@@ -2249,6 +2274,11 @@
     {
       "source": "/:legacy(239-busquen-las-esferas-del-dragon|dragon-ball-z/239-busquen-las-esferas-del-dragon|239-busquen-las-esferas-del-dragon/feed|archivos/297|archivos/297/feed|2013/11/239-busquen-las-esferas-del-dragon\\.html)/",
       "destination": "/capitulo/239-busquen-las-esferas-del-dragon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:legacy(240-la-tecnica-especial-para-goten-y-trunks|dragon-ball-z/240-la-tecnica-especial-para-goten-y-trunks|240-la-tecnica-especial-para-goten-y-trunks/feed|archivos/292|archivos/292/feed|2013/11/240-la-tecnica-especial-para-goten-y\\.html)/",
+      "destination": "/capitulo/240-la-tecnica-especial-para-goten-y-trunks/",
       "statusCode": 301
     },
     {
@@ -5067,11 +5097,6 @@
       "statusCode": 301
     },
     {
-      "source": "/:legacy(dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo|dragon-ball/dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo|dragon-ball-todas-las-peliculas/dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo|dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo/feed|archivos/4287|archivos/4287/feed)/",
-      "destination": "/capitulo/dragon-ball-capitulo-9-el-truco-especial-del-jefe-conejo/",
-      "statusCode": 301
-    },
-    {
       "source": "/:legacy(dragon-ball-z-la-pelicula-online-audio-latino-en-linea-9-la-galaxia-corre-peligro|dragon-ball-todas-las-peliculas/dragon-ball-z-peliculas/dragon-ball-z-la-pelicula-online-audio-latino-en-linea-9-la-galaxia-corre-peligro|dragon-ball-todas-las-peliculas/dragon-ball-z-la-pelicula-online-audio-latino-en-linea-9-la-galaxia-corre-peligro|dragon-ball-z-la-pelicula-online-audio-latino-en-linea-9-la-galaxia-corre-peligro/feed|archivos/12|archivos/12/feed|2013/11/dragon-ball-z-la-pelicula-online-audio_7369\\.html)/",
       "destination": "/capitulo/dragon-ball-z-la-pelicula-online-audio-latino-en-linea-9-la-galaxia-corre-peligro/",
       "statusCode": 301
@@ -5094,31 +5119,6 @@
     {
       "source": "/:legacy(dragon-ball-z-la-pelicula-online-latino-en-linea-13-el-ataque-del-dragon|dragon-ball-todas-las-peliculas/dragon-ball-z-peliculas/dragon-ball-z-la-pelicula-online-latino-en-linea-13-el-ataque-del-dragon|dragon-ball-todas-las-peliculas/dragon-ball-z-la-pelicula-online-latino-en-linea-13-el-ataque-del-dragon|dragon-ball-z-la-pelicula-online-latino-en-linea-13-el-ataque-del-dragon/feed|archivos/8|archivos/8/feed|2013/11/dragon-ball-z-la-pelicula-online-latino\\.html)/",
       "destination": "/capitulo/dragon-ball-z-la-pelicula-online-latino-en-linea-13-el-ataque-del-dragon/",
-      "statusCode": 301
-    },
-    {
-      "source": "/:legacy(58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu|dragon-ball-z/58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu|dragon-ball-todas-las-peliculas/58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu|58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu/feed|archivos/474|archivos/474/feed|2013/11/58-el-secreto-de-freezer-las-terribles\\.html)/",
-      "destination": "/capitulo/58-el-secreto-de-freezer-las-terribles-fuerzas-especiales-gin-yu/",
-      "statusCode": 301
-    },
-    {
-      "source": "/:legacy(61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu|dragon-ball-z/61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu|dragon-ball-todas-las-peliculas/61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu|61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu/feed|archivos/470|archivos/470/feed|2013/11/61-la-batalla-se-acerca-han-llegado-las\\.html)/",
-      "destination": "/capitulo/61-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gi-nyu/",
-      "statusCode": 301
-    },
-    {
-      "source": "/:legacy(62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu|dragon-ball-z/62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu|dragon-ball-todas-las-peliculas/62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu|62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu/feed|archivos/472|archivos/472/feed|2013/11/62-la-batalla-se-acerca-han-llegado-las\\.html)/",
-      "destination": "/capitulo/62-la-batalla-se-acerca-han-llegado-las-fuerzas-especiales-gin-yu/",
-      "statusCode": 301
-    },
-    {
-      "source": "/:legacy(123-la-tecnica-especial-de-goku|dragon-ball-z/123-la-tecnica-especial-de-goku|dragon-ball-todas-las-peliculas/123-la-tecnica-especial-de-goku|123-la-tecnica-especial-de-goku/feed|archivos/413|archivos/413/feed|2013/11/123-la-tecnica-especial-de-goku\\.html)/",
-      "destination": "/capitulo/123-la-tecnica-especial-de-goku/",
-      "statusCode": 301
-    },
-    {
-      "source": "/:legacy(240-la-tecnica-especial-para-goten-y-trunks|dragon-ball-z/240-la-tecnica-especial-para-goten-y-trunks|dragon-ball-todas-las-peliculas/240-la-tecnica-especial-para-goten-y-trunks|240-la-tecnica-especial-para-goten-y-trunks/feed|archivos/292|archivos/292/feed|2013/11/240-la-tecnica-especial-para-goten-y\\.html)/",
-      "destination": "/capitulo/240-la-tecnica-especial-para-goten-y-trunks/",
       "statusCode": 301
     },
     {

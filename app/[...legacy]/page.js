@@ -48,7 +48,14 @@ export function generateStaticParams() {
   }
 
   return [...paths]
-    .filter((path) => path && path !== "/" && !path.startsWith("/buscar") && !path.startsWith("/capitulo/"))
+    .filter(
+      (path) =>
+        path &&
+        path !== "/" &&
+        path !== "/blog/" &&
+        !path.startsWith("/buscar") &&
+        !path.startsWith("/capitulo/")
+    )
     .map((path) => ({ legacy: pathToSegments(path) }));
 }
 
@@ -88,6 +95,7 @@ export async function generateMetadata({ params }) {
   if (utility) {
     const canonicalPath = utility.canonical || utility.path;
     const fullCanonicalUrl = `${siteUrl}${canonicalPath}`;
+    const shouldIndex = utility.path === "/sobre-nosotros/";
     return {
       title: utility.title,
       description: utility.description || undefined,
@@ -101,7 +109,7 @@ export async function generateMetadata({ params }) {
         description: utility.description || undefined,
         siteName: "Dragon Ball HD Sin Limites",
       },
-      robots: { index: false, follow: true },
+      robots: { index: shouldIndex, follow: true },
     };
   }
 

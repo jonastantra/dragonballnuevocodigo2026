@@ -4,19 +4,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        surface: {
+          0: "#0B0D12",
+          1: "#111520",
+          2: "#181E2C",
+        },
         db: {
-          black: "#080808",
-          panel: "#111111",
-          panel2: "#1a1a1a",
-          orange: "#ff6b1a",
-          gold: "#ffd700",
-          blue: "#0066cc",
-          muted: "#a0a0a0",
+          black: "#0B0D12",
+          panel: "#131722",
+          panel2: "#1A2030",
+          orange: "#F97316",
+          orangeHover: "#FB923C",
+          gold: "#F5B700",
+          blue: "#3B82F6",
+          muted: "#A3ACBE",
         },
       },
       boxShadow: {
-        glow: "0 0 40px rgba(255, 107, 26, 0.22)",
-        card: "0 20px 50px rgba(0, 0, 0, 0.35)",
+        glow: "0 12px 36px rgba(249, 115, 22, 0.16)",
+        card: "0 14px 36px rgba(0, 0, 0, 0.32)",
       },
     },
   },
